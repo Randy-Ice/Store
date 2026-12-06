@@ -157,7 +157,7 @@ namespace Store.Migrations.StoreDBMigrations
             modelBuilder.Entity("Store.Features.V1.Reviews.Review", b =>
                 {
                     b.HasOne("Store.Features.V1.Customers.Customer", "Customer")
-                        .WithMany()
+                        .WithMany("Reviews")
                         .HasForeignKey("CustomerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -171,6 +171,11 @@ namespace Store.Migrations.StoreDBMigrations
                     b.Navigation("Customer");
 
                     b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("Store.Features.V1.Customers.Customer", b =>
+                {
+                    b.Navigation("Reviews");
                 });
 
             modelBuilder.Entity("Store.Features.V1.Products.Product", b =>
