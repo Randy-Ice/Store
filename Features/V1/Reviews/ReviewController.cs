@@ -6,7 +6,7 @@ using Store.Features.V1.Reviews.DTO;
 
 namespace Store.Features.V1.Reviews
 {
-    [Route("api/[controller]")]
+    [Route("api/v1/[controller]")]
     [ApiController]
     public class ReviewController : ControllerBase
     {
