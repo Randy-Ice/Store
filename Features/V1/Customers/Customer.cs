@@ -3,9 +3,12 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Store.Features.V1.Customers
 {
+    [Index(nameof(FirstName))]
+    [Index(nameof(LastName))]
     [Index(nameof(Email))]
     public class Customer
     {
+
         public Guid Id { get; set; }
         [Required]
         public string FirstName { get; set; }
