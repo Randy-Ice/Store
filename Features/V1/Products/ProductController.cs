@@ -47,15 +47,16 @@ namespace Store.Features.V1.Products
         public async Task<IActionResult> GetProductReviews(Guid id)
         {
             var product = await _db.Products
-                .Include(x => x.Category)
-                //.Include(x => x.Reviews)
-                .AsNoTracking()
-                .FirstOrDefaultAsync(p => p.Id == id);
+                .Include(r => r.Reviews)
+                    .ThenInclude(c => c.Customer)
+                .FirstOrDefaultAsync(x => x.Id == id);
             if (product == null)
             {
                 return NotFound();
             }
-            return Ok(product.Adapt<GetProductDetailsReviewsDTO>());
+
+
+            return Ok(product.Reviews.Adapt<IEnumerable<ProductReviewsDTO>>());
         }
 
         [HttpPost]
