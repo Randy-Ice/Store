@@ -163,7 +163,7 @@ namespace Store.Migrations.StoreDBMigrations
                         .IsRequired();
 
                     b.HasOne("Store.Features.V1.Products.Product", "Product")
-                        .WithMany()
+                        .WithMany("Reviews")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -171,6 +171,11 @@ namespace Store.Migrations.StoreDBMigrations
                     b.Navigation("Customer");
 
                     b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("Store.Features.V1.Products.Product", b =>
+                {
+                    b.Navigation("Reviews");
                 });
 #pragma warning restore 612, 618
         }
