@@ -2,7 +2,7 @@
 
 namespace Store.Features.V1.Customers.DTO
 {
-    public class CreateCustomerDTO
+    public class CustomerProductReviewDetails
     {
 
         [Required]

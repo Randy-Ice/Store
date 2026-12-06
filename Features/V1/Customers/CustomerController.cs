@@ -37,6 +37,23 @@ namespace Store.Features.V1.Customers
             return Ok(customer.Adapt<GetCustomerDetailsDTO>());
         }
 
+        [HttpGet("{id}/reviews")]
+        public async Task<IActionResult> GetCustomerReviews(Guid id)
+        {
+            var customer = await _db.Customers
+                .Include(r => r.Reviews)
+                    .ThenInclude(p => p.Product)
+                    .ThenInclude(c => c.Category)
+                .AsNoTracking()
+                .FirstOrDefaultAsync(x => x.Id == id);
+            if (customer == null)
+            {
+                return NotFound();
+            }
+            return Ok(customer.Reviews.Adapt<IEnumerable<CustomerReviewsDTO>>());
+
+        }
+
         //[HttpGet("{id}/orders")]
         //public async Task<IActionResult> GetCustomerOrders(Guid id)
         //{
@@ -51,7 +68,7 @@ namespace Store.Features.V1.Customers
         //}
 
         [HttpPost]
-        public async Task<IActionResult> Post(CreateCustomerDTO dto)
+        public async Task<IActionResult> Post(CustomerProductReviewDetails dto)
         {
             var customer = dto.Adapt<Customer>();
             await _db.Customers.AddAsync(customer);
@@ -60,7 +77,7 @@ namespace Store.Features.V1.Customers
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Put(Guid id, CreateCustomerDTO dto)
+        public async Task<IActionResult> Put(Guid id, CustomerProductReviewDetails dto)
         {
             var customer = await _db.Customers.FirstOrDefaultAsync(c => c.Id == id);
             if (customer == null)

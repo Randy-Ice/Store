@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Store.Features.V1.Reviews;
 using System.ComponentModel.DataAnnotations;
 
 namespace Store.Features.V1.Customers
@@ -19,5 +20,6 @@ namespace Store.Features.V1.Customers
         public string Email { get; set; }
         [Required]
         public string Location { get; set; } //Add entity for location for future, 1 to 1
+        public List<Review> Reviews { get; set; }
     }
 }
