@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Store.Features.V1.Categories;
 using System.ComponentModel.DataAnnotations;
 
 namespace Store.Features.V1.Products
@@ -9,6 +10,7 @@ namespace Store.Features.V1.Products
         [Required]
         public string Name { get; set; }
         public string Description { get; set; }
+        public Guid CategoryId { get; set; }
         public string? ImageUrl { get; set; }
         [Required]
         public short Inventory { get; set; }
@@ -19,5 +21,8 @@ namespace Store.Features.V1.Products
         /// Gets or sets the reviews for the store.
         /// </summary>
         //public List<ReviewDTO> Reviews { get; set; } = new();
+
+        //nav properties
+        public Category Category { get; set; }
     }
 }
