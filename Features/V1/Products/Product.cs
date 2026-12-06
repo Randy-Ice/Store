@@ -4,6 +4,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Store.Features.V1.Products
 {
+    [Index(nameof(Name))]
+    [Index(nameof(CategoryId))]
     public class Product
     {
         public Guid Id { get; set; }
