@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Store.Features.V1.Categories;
 
 namespace Store.Data
 {
@@ -8,5 +9,6 @@ namespace Store.Data
         {
 
         }
+        public DbSet<Category> Categories { get; set; }
     }
 }
